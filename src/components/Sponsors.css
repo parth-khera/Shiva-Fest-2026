@@ -1,0 +1,52 @@
+.sponsors-section { background: var(--bg2); }
+
+.sponsor-tier { margin-bottom: 40px; }
+
+.tier-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.tier-logos {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sponsor-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.sponsor-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sponsor-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 36px;
+  border-radius: 20px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sponsor-cta p {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--muted);
+}
