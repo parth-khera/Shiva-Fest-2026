@@ -116,8 +116,8 @@
 
 @media (max-width: 600px) {
   .timeline-item { grid-template-columns: 64px 28px 1fr; gap: 0 10px; }
-  .timeline-time { font-size: 10px; padding-top: 16px; }
+  .timeline-time { font-size: 12px; padding-top: 16px; }
   .timeline-card { padding: 14px 16px; }
   .timeline-card h4 { font-size: 14px; }
-  .day-tab { padding: 10px 20px; font-size: 13px; }
+  .day-tab { padding: 12px 20px; font-size: 13px; min-height: 44px; display: flex; align-items: center; }
 }

@@ -12,6 +12,8 @@ const navLinks = [
 ]
 
 const eventLinks = ['Bollywood Dance', 'Battle of Bands', 'Ramp Walk', 'Open Mic', 'Treasure Hunt']
+
+const slugifyEvent = (name) => encodeURIComponent(name.toLowerCase())
 const contact = [
   { icon: <Mail size={13} />, text: 'shivafest2026@college.edu' },
   { icon: <Phone size={13} />, text: '+91 98765 43210' },
@@ -52,7 +54,7 @@ export default function Footer() {
           <div className="footer-col">
             <h5>Events</h5>
             <ul>
-              {eventLinks.map(e => <li key={e}><a href="/events">{e}</a></li>)}
+              {eventLinks.map(e => <li key={e}><NavLink to={`/events?event=${slugifyEvent(e)}`}>{e}</NavLink></li>)}
             </ul>
           </div>
 

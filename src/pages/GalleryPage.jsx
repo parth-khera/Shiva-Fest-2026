@@ -6,8 +6,8 @@ export default function GalleryPage() {
   return (
     <>
       <div className="page-hero">
-        <div className="page-hero-orb orb1" />
-        <div className="page-hero-orb orb2" />
+        <div className="page-hero-orb orb1" aria-hidden="true" />
+        <div className="page-hero-orb orb2" aria-hidden="true" />
         <div className="container page-hero-content">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

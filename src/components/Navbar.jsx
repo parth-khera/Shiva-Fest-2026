@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Sun, Moon, Menu, X } from 'lucide-react'
 import './Navbar.css'
@@ -16,6 +16,7 @@ export default function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -24,7 +25,7 @@ export default function Navbar({ theme, toggleTheme }) {
   }, [])
 
   // close mobile menu on route change
-  useEffect(() => { setOpen(false) }, [])
+  useEffect(() => { setOpen(false) }, [location])
 
   return (
     <motion.nav
@@ -88,7 +89,7 @@ export default function Navbar({ theme, toggleTheme }) {
             ))}
             <button
               className="btn-primary mobile-register"
-              onClick={() => { navigate('/'); setOpen(false) }}
+              onClick={() => { navigate('/#register'); setOpen(false) }}
             >
               <span>Register Now</span>
             </button>

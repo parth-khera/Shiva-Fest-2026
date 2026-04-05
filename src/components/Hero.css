@@ -92,7 +92,7 @@
 }
 
 .hero-desc {
-  font-size: clamp(15px, 2vw, 18px);
+  font-size: clamp(16px, 2vw, 18px);
   color: var(--muted);
   max-width: 500px;
   line-height: 1.7;

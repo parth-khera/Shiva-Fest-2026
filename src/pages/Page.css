@@ -33,7 +33,7 @@
   font-size: clamp(40px, 7vw, 72px);
   font-weight: 800;
   letter-spacing: -2px;
-  line-height: 1.05;
+  line-height: 1.4;
   margin-bottom: 14px;
   background: linear-gradient(135deg, var(--text) 40%, rgba(240,240,255,0.5));
   -webkit-background-clip: text;
