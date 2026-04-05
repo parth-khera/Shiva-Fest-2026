@@ -1,6 +1,6 @@
 .footer {
   position: relative;
-  padding: 80px 0 0;
+  padding: 72px 0 0;
   overflow: hidden;
   border-top: 1px solid var(--border);
 }
@@ -17,25 +17,44 @@
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 60px;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.footer-college-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-fest-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .footer-brand p {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.7;
-  margin-bottom: 24px;
-  max-width: 280px;
+  margin-bottom: 20px;
+  max-width: 260px;
 }
 
 .social-links {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .social-icon {
-  width: 38px; height: 38px;
+  width: 36px; height: 36px;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -48,24 +67,23 @@
 .social-icon:hover { color: var(--text); }
 
 .footer-col h5 {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--text);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .footer-col ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
-.footer-col li a,
-.footer-col li span {
-  font-size: 14px;
+.footer-col li a {
+  font-size: 13px;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.2s;
@@ -73,32 +91,27 @@
 
 .footer-col li a:hover { color: var(--accent2); }
 
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .footer-bottom {
   border-top: 1px solid var(--border);
-  padding: 24px 0;
+  padding: 20px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .footer-bottom p {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
-}
-
-.footer-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.footer-college-logo {
-  height: 44px;
-  width: auto;
-  object-fit: contain;
-  filter: brightness(1.1);
 }
 
 @media (max-width: 900px) {
@@ -107,6 +120,8 @@
 }
 
 @media (max-width: 500px) {
-  .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-brand { grid-column: span 1; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-brand p { max-width: 100%; }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Calendar, MapPin, Users } from 'lucide-react'
 import './Hero.css'
 
@@ -79,6 +80,7 @@ const stats = [
 const fadeUp = { hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0 } }
 
 export default function Hero() {
+  const navigate = useNavigate()
   return (
     <section className="hero" id="hero">
       <Particles />
@@ -108,13 +110,13 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={fadeUp} className="hero-actions">
-            <a href="#register" className="btn-primary" onClick={e => { e.preventDefault(); document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' }) }}>
+            <button className="btn-primary" onClick={() => { const el = document.getElementById('register'); el ? el.scrollIntoView({ behavior: 'smooth' }) : navigate('/') }}>
               <span>Register Now</span>
               <ArrowRight size={18} />
-            </a>
-            <a href="#events" className="btn-outline" onClick={e => { e.preventDefault(); document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' }) }}>
+            </button>
+            <button className="btn-outline" onClick={() => navigate('/events')}>
               Explore Events
-            </a>
+            </button>
           </motion.div>
 
           <motion.div variants={fadeUp} className="hero-stats">

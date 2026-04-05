@@ -1,39 +1,45 @@
 import { useState, useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import './index.css'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Events from './components/Events'
-import Schedule from './components/Schedule'
-import EventPDF from './components/EventPDF'
-import Gallery from './components/Gallery'
-import Team from './components/Team'
-import StarNight from './components/StarNight'
-import Register from './components/Register'
 import Footer from './components/Footer'
+import Home from './pages/Home'
+import EventsPage from './pages/EventsPage'
+import SchedulePage from './pages/SchedulePage'
+import GalleryPage from './pages/GalleryPage'
+import TeamPage from './pages/TeamPage'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  return null
+}
+
+function Layout({ theme, toggleTheme }) {
+  return (
+    <>
+      <ScrollToTop />
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/schedule" element={<SchedulePage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/team" element={<TeamPage />} />
+      </Routes>
+      <Footer />
+    </>
+  )
+}
 
 export default function App() {
   const [theme, setTheme] = useState('dark')
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
-
+  useEffect(() => { document.documentElement.setAttribute('data-theme', theme) }, [theme])
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
 
   return (
-    <div>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <Hero />
-      <About />
-      <Events />
-      <Schedule />
-      <EventPDF />
-      <Gallery />
-      <StarNight />
-      <Team />
-      <Register />
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <Layout theme={theme} toggleTheme={toggleTheme} />
+    </BrowserRouter>
   )
 }

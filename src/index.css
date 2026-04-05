@@ -110,40 +110,56 @@ h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; }
   transform: translateY(-2px);
 }
 
-section { padding: 100px 0; }
+section { padding: 72px 0; }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
 }
+
+.section-header { margin-bottom: 44px; }
 
 .section-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 16px;
+  padding: 5px 14px;
   background: rgba(124,58,237,0.15);
   border: 1px solid rgba(124,58,237,0.3);
   border-radius: 50px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #a78bfa;
-  margin-bottom: 20px;
-}
-
-.section-title {
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 700;
-  line-height: 1.1;
   margin-bottom: 16px;
 }
 
+.section-title {
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
 .section-sub {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--muted);
-  max-width: 560px;
+  max-width: 540px;
   line-height: 1.7;
+}
+
+/* Responsive global */
+@media (max-width: 768px) {
+  section { padding: 56px 0; }
+  .container { padding: 0 16px; }
+  .section-title { font-size: clamp(24px, 6vw, 36px); }
+  .section-sub { font-size: 15px; }
+  .btn-primary, .btn-outline { padding: 12px 24px; font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  section { padding: 44px 0; }
+  .container { padding: 0 14px; }
 }

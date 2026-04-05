@@ -1,25 +1,34 @@
+.team-section-wrap { padding-top: 0; }
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 16px;
 }
 
 .team-card {
-  border-radius: 24px;
-  padding: 32px 20px 24px;
+  border-radius: 18px;
+  padding: 22px 14px 18px;
   text-align: center;
   transition: all 0.3s;
+  cursor: default;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(124,58,237,0.25);
 }
 
 /* Photo */
 .member-photo-wrap {
   position: relative;
-  width: 90px;
-  height: 90px;
-  margin: 0 auto 20px;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
   border-radius: 50%;
   border: 2px solid;
-  padding: 3px;
+  padding: 2px;
+  flex-shrink: 0;
 }
 
 .member-photo {
@@ -37,7 +46,7 @@
   border-radius: 50%;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 700;
   font-family: 'Space Grotesk', sans-serif;
 }
@@ -49,42 +58,40 @@
   opacity: 0;
   transition: opacity 0.3s;
   z-index: -1;
-  filter: blur(6px);
+  filter: blur(8px);
 }
 
-.team-card:hover .member-photo-ring { opacity: 0.5; }
+.team-card:hover .member-photo-ring { opacity: 0.45; }
 
 .member-name {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
+  line-height: 1.3;
 }
 
 .member-role {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   line-height: 1.4;
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  opacity: 0.9;
 }
 
 .member-socials {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .social-btn {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,9 +103,13 @@
 .social-btn:hover {
   color: var(--text);
   border-color: var(--accent);
-  background: rgba(124, 58, 237, 0.1);
+  background: rgba(124,58,237,0.1);
 }
 
+/* Responsive */
 @media (max-width: 1024px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 700px)  { .team-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 420px)  { .team-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px)  { .team-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+@media (max-width: 360px)  { .team-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .team-card { padding: 16px 10px 14px; }
+  .member-photo-wrap { width: 60px; height: 60px; }
+}

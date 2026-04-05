@@ -44,17 +44,17 @@
 
 .timeline-item {
   display: grid;
-  grid-template-columns: 100px 40px 1fr;
-  gap: 0 20px;
+  grid-template-columns: 90px 36px 1fr;
+  gap: 0 16px;
   align-items: flex-start;
 }
 
 .timeline-time {
   text-align: right;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--muted);
-  padding-top: 20px;
+  padding-top: 18px;
   white-space: nowrap;
 }
 
@@ -115,6 +115,9 @@
 }
 
 @media (max-width: 600px) {
-  .timeline-item { grid-template-columns: 70px 30px 1fr; gap: 0 12px; }
-  .timeline-time { font-size: 11px; }
+  .timeline-item { grid-template-columns: 64px 28px 1fr; gap: 0 10px; }
+  .timeline-time { font-size: 10px; padding-top: 16px; }
+  .timeline-card { padding: 14px 16px; }
+  .timeline-card h4 { font-size: 14px; }
+  .day-tab { padding: 10px 20px; font-size: 13px; }
 }
